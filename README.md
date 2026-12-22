@@ -125,7 +125,7 @@ python scripts/update.py
 ## 源状态
 
 <!-- STATUS_START -->
-> 最近更新：2026-12-22 08:42:21（北京时间） · 成功 **10/10** · 多仓 **76** 条 · 单仓 **400** 站
+> 最近更新：2026-12-22 14:50:28（北京时间） · 成功 **9/10** · 多仓 **76** 条 · 单仓 **400** 站
 
 | 源 | 状态 | 类型 | 地址 / 错误 |
 | --- | --- | --- | --- |
@@ -134,7 +134,7 @@ python scripts/update.py
 | 王二小 | ✅ | 单仓 | `https://d.kstore.dev/download/9280/wex.json` |
 | 老刘备 | ✅ | 单仓 | `https://raw.liucn.cc/box/m.json` |
 | 小马 | ✅ | 单仓 | `https://szyyds.cn/tv/x.json` |
-| 肥猫 | ✅ | 单仓 | `https://6296.kstore.vip/facat.json` |
+| 肥猫 | 🟡 缓存 | - | `Expecting value: line 1 column 1 (char 0) [http://肥猫.com]` |
 | 俊佬 | ✅ | 单仓 | `http://home.jundie.top:81/top98.json` |
 | 高天流云 | ✅ | 单仓 | `https://gh-proxy.com/https://raw.githubusercontent.com/gaotianliuyun/gao/master/` |
 | 拾光多仓 | ✅ | 多仓 | `http://xmbjm.fh4u.org/dc.txt` |
