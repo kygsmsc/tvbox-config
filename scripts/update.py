@@ -110,6 +110,30 @@ def absolute_url(base, ref):
     return base + ref
 
 
+# 部分加速域名同时兼容「代理 + 完整 URL」和「代理 + 裸 host」两种写法。
+# 上游多仓索引里两种写法混用，这里统一成裸 host 形式，避免个别客户端把
+# 路径里的 https:// 当成非法字符。仅对已实测两种写法都能正常返回的域名生效；
+# 其它代理（ghproxy.cn / github.moeyy.xyz / gh.jasonzeng.dev 等）仍保留上游原样。
+_PROXY_STRIP_SCHEME_HOSTS = {"gh-proxy.com"}
+
+
+def normalize_proxy_url(url):
+    """把 https://gh-proxy.com/https://raw.example.com/a.json
+    规整为 https://gh-proxy.com/raw.example.com/a.json。
+
+    只处理白名单域名、且代理路径后确实紧跟 http(s):// 的情况；
+    裸 host 写法、非白名单代理、普通 http(s) 地址一律原样返回。
+    """
+    url = (url or "").strip()
+    m = re.match(r"^(https?://)([^/]+)/(https?://)(.+)$", url, re.I)
+    if not m:
+        return url
+    scheme, host, _inner_scheme, rest = m.groups()
+    if host.lower().split(":")[0] in _PROXY_STRIP_SCHEME_HOSTS:
+        return "%s%s/%s" % (scheme, host, rest)
+    return url
+
+
 def decode_bytes(raw):
     for enc in ("utf-8-sig", "utf-8", "gb18030"):
         try:
@@ -565,6 +589,8 @@ def main():
     seen = set()
     for res in results:
         for name, url in res["entries"]:
+            # 收口统一代理前缀：实时抓取与 cache 兜底的条目都经过这里
+            url = normalize_proxy_url(url)
             url = (url or "").strip()
             if not url or url in seen:
                 continue
