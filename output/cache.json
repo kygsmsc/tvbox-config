@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24 11:57:51",
+  "updated": "2026-12-24 14:46:10",
   "sources": {
     "4k": {
       "name": "4K小盒子",
@@ -69,7 +69,7 @@
       "entries": [
         [
           "高天流云",
-          "https://gh-proxy.com/https://raw.githubusercontent.com/gaotianliuyun/gao/master/js.json"
+          "https://gh-proxy.com/raw.githubusercontent.com/gaotianliuyun/gao/master/js.json"
         ]
       ]
     },

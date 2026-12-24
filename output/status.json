@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-24 11:57:51",
-  "ok": 9,
+  "updated": "2026-12-24 14:46:10",
+  "ok": 8,
   "total": 10,
-  "entries": 76,
+  "entries": 77,
   "sites": 400,
   "sources": [
     {
@@ -68,12 +68,12 @@
     {
       "id": "jundie",
       "name": "俊佬",
-      "ok": true,
-      "cached": false,
-      "kind": "单仓",
-      "url": "http://home.jundie.top:81/top98.json",
-      "sites": 24,
-      "error": ""
+      "ok": false,
+      "cached": true,
+      "kind": "-",
+      "url": "",
+      "sites": 0,
+      "error": "HTTP Error 500: Internal Server Error [http://home.jundie.top:81/top98.json]"
     },
     {
       "id": "gaotian",
@@ -81,7 +81,7 @@
       "ok": true,
       "cached": false,
       "kind": "单仓",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/gaotianliuyun/gao/master/js.json",
+      "url": "https://gh-proxy.com/raw.githubusercontent.com/gaotianliuyun/gao/master/js.json",
       "sites": 298,
       "error": ""
     },
